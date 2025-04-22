@@ -76,7 +76,7 @@ class PermissionResource extends Resource
     public static function checkPermissions(): bool
     {
         $func = config('permissions_action_checker') ?? function() {
-            return auth()->user()->checkPermissionTo("update Permissions") && auth()->user()->checkPermissionTo("update Roles");
+            return auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
         };
 
         return $func();
