@@ -1,15 +1,21 @@
 {
-    "name": "althinect/filament-spatie-roles-permissions",
-    "version": "1.1.0",
+    "name": "friendlee/filament-spatie-roles-permissions",
+    "version": "1.1.1",
     "description": "",
     "keywords": [
+        "friendlee",
+        "ifdancoder",
         "althinect",
         "filament-spatie-roles-permissions"
     ],
-    "homepage": "https://github.com/althinect/filament-spatie-roles-permissions",
     "license": "MIT",
     "type": "library",
     "authors": [
+        {
+            "name": "IfDANCodeR",
+            "email": "ifdancoder@gmail.com",
+            "role": "Developer"
+        },
         {
             "name": "Tharinda Rodrigo",
             "email": "tharindarodrigo@gmail.com",
@@ -29,12 +35,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Althinect\\FilamentSpatieRolesPermissions\\": "src"
+            "Althinect\\FilamentSpatieRolesPermissions\\": "src",
+            "Friendlee\\FilamentSpatieRolesPermissions\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Althinect\\FilamentSpatieRolesPermissions\\Tests\\": "tests"
+            "Althinect\\FilamentSpatieRolesPermissions\\Tests\\": "tests",
+            "Friendlee\\FilamentSpatieRolesPermissions\\Tests\\": "tests"
         }
     },
     "scripts": {
@@ -47,10 +55,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Althinect\\FilamentSpatieRolesPermissions\\FilamentSpatieRolesPermissionsServiceProvider"
+                "Friendlee\\FilamentSpatieRolesPermissions\\FilamentSpatieRolesPermissionsServiceProvider"
             ],
             "aliases": {
-                "FilamentSpatieRolesPermissions": "Althinect\\FilamentSpatieRolesPermissions\\FilamentSpatieRolesPermissionsFacade"
+                "FilamentSpatieRolesPermissions": "Friendlee\\FilamentSpatieRolesPermissions\\FilamentSpatieRolesPermissionsFacade"
             }
         }
     },
