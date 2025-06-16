@@ -221,5 +221,7 @@ return [
         'policies_namespace' => 'App\Policies',
 
         'permissions_action_checker' => null,
+
+        'role_action_checker' => null,
     ],
 ];

@@ -9,10 +9,10 @@ class EditPermission extends EditRecord
 {
     protected static string $resource = PermissionResource::class;
 
-    public function mount(): void
+    public function mount(string|int $record): void
     {
         PermissionResource::abortIfHasNotPermissions();
-        parent::mount();
+        parent::mount($record);
     }
 
     protected function getRedirectUrl(): ?string
