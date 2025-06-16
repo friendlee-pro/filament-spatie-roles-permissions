@@ -10,7 +10,7 @@ class CreatePermission extends CreateRecord
 {
     protected static string $resource = PermissionResource::class;
 
-    public function mount()
+    public function mount(): void
     {
         PermissionResource::abortIfHasNotPermissions();
         parent::mount();
