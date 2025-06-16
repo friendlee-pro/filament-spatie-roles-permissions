@@ -11,6 +11,12 @@ class EditRole extends EditRecord
 {
     protected static string $resource = RoleResource::class;
 
+    public function mount()
+    {
+        RoleResource::abortIfHasNotPermissions();
+        parent::mount();
+    }
+
     public function getHeaderActions(): array
     {
         return [

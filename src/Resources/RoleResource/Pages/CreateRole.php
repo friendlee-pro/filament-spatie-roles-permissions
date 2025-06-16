@@ -9,6 +9,12 @@ class CreateRole extends CreateRecord
 {
     protected static string $resource = RoleResource::class;
 
+    public function mount()
+    {
+        RoleResource::abortIfHasNotPermissions();
+        parent::mount();
+    }
+
     protected function getRedirectUrl(): string
     {
         $resource = static::getResource();

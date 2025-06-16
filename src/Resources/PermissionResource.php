@@ -73,6 +73,11 @@ class PermissionResource extends Resource
         return config('filament-spatie-roles-permissions.clusters.permissions', null);
     }
 
+    public static function abortIfHasNotPermissions()
+    {
+        abort_unless(self::checkPermissions(), 403);
+    }
+
     public static function checkPermissions(): bool
     {
         $func = config('permissions_action_checker') ?? function() {

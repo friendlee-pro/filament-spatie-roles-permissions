@@ -45,6 +45,11 @@ class RoleResource extends Resource
         return config('permission.models.role', Role::class);
     }
 
+    public static function abortIfHasNotPermissions()
+    {
+        abort_unless(self::checkPermissions(), 403);
+    }
+
     public static function checkPermissions(): bool
     {
         $func = config('role_action_checker') ?? function() {
