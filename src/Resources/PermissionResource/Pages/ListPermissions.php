@@ -15,6 +15,10 @@ class ListPermissions extends ListRecords
 
     protected function getHeaderActions(): array
     {
+        if(!PermissionResource::checkPermissions()) {
+            return [];
+        }
+
         return [
             CreateAction::make(),
         ];

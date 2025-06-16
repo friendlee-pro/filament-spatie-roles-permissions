@@ -201,7 +201,7 @@ class PermissionResource extends Resource
                     ->deselectRecordsAfterCompletion(),
             ])
             ->emptyStateActions(
-                config('filament-spatie-roles-permissions.should_remove_empty_state_actions.permissions') && self::checkPermissions() ? [] :
+                config('filament-spatie-roles-permissions.should_remove_empty_state_actions.permissions') ? [] :
                     [
                         Tables\Actions\CreateAction::make()
                     ]

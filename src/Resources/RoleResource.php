@@ -25,8 +25,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class RoleResource extends Resource
 {
-
-
     public static function isScopedToTenant(): bool
     {
         return config('filament-spatie-roles-permissions.scope_roles_to_tenant', config('filament-spatie-roles-permissions.scope_to_tenant', true));
@@ -45,6 +43,15 @@ class RoleResource extends Resource
     public static function getModel(): string
     {
         return config('permission.models.role', Role::class);
+    }
+
+    public static function checkPermissions(): bool
+    {
+        $func = config('role_action_checker') ?? function() {
+            return auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
+        };
+
+        return $func();
     }
 
     public static function getLabel(): string
