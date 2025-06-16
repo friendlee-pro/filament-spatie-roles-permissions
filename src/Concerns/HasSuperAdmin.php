@@ -1,6 +1,6 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Concerns;
+namespace Friendlee\FilamentSpatieRolesPermissions\Concerns;
 
 use Spatie\Permission\Traits\HasRoles;
 

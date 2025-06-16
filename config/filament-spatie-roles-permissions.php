@@ -3,8 +3,8 @@
 return [
 
     'resources' => [
-        'PermissionResource' => \Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource::class,
-        'RoleResource' => \Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource::class,
+        'PermissionResource' => \Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource::class,
+        'RoleResource' => \Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource::class,
     ],
 
     'preload_roles' => true,

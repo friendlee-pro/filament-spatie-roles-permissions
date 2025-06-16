@@ -1,6 +1,6 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Middleware;
+namespace Friendlee\FilamentSpatieRolesPermissions\Middleware;
 
 use Closure;
 use Filament\Facades\Filament;

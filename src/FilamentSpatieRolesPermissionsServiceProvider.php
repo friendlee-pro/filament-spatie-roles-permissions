@@ -1,8 +1,8 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions;
+namespace Friendlee\FilamentSpatieRolesPermissions;
 
-use Althinect\FilamentSpatieRolesPermissions\Commands\Permission;
+use Friendlee\FilamentSpatieRolesPermissions\Commands\Permission;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 

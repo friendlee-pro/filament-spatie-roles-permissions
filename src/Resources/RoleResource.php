@@ -1,13 +1,13 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Resources;
+namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\CreateRole;
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\EditRole;
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ListRoles;
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ViewRole;
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\PermissionRelationManager;
-use Althinect\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\UserRelationManager;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\CreateRole;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\EditRole;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ListRoles;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ViewRole;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\PermissionRelationManager;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\UserRelationManager;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;

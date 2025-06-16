@@ -1,6 +1,6 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Commands;
+namespace Friendlee\FilamentSpatieRolesPermissions\Commands;
 
 use ReflectionClass;
 use ReflectionException;

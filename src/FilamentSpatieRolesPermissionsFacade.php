@@ -1,6 +1,6 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions;
+namespace Friendlee\FilamentSpatieRolesPermissions;
 
 use Illuminate\Support\Facades\Facade;
 

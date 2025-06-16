@@ -1,8 +1,8 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages;
+namespace Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages;
 
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource;
 use Filament\Resources\Pages\EditRecord;
 
 class EditPermission extends EditRecord

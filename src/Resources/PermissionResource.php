@@ -1,12 +1,12 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions\Resources;
+namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\CreatePermission;
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\EditPermission;
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ListPermissions;
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ViewPermission;
-use Althinect\FilamentSpatieRolesPermissions\Resources\PermissionResource\RelationManager\RoleRelationManager;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\CreatePermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\EditPermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ListPermissions;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ViewPermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\RelationManager\RoleRelationManager;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
@@ -143,7 +143,7 @@ class PermissionResource extends Resource
                     ->label(__('filament-spatie-roles-permissions::filament-spatie.field.models'))
                     ->multiple()
                     ->options(function () {
-                        $commands = new \Althinect\FilamentSpatieRolesPermissions\Commands\Permission();
+                        $commands = new \Friendlee\FilamentSpatieRolesPermissions\Commands\Permission();
 
                         /** @var \ReflectionClass[] */
                         $models = $commands->getAllModels();

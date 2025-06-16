@@ -40,7 +40,7 @@ php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvid
 
 Add the plugin to the `AdminPanelProvider`
 ```php
-use Althinect\FilamentSpatieRolesPermissions\FilamentSpatieRolesPermissionsPlugin;
+use Friendlee\FilamentSpatieRolesPermissions\FilamentSpatieRolesPermissionsPlugin;
 
 $panel
     ...
@@ -161,7 +161,7 @@ php artisan permissions:sync -COPY
 * Add the following trait to the User Model
 
 ```php
-use Althinect\FilamentSpatieRolesPermissions\Concerns\HasSuperAdmin;
+use Friendlee\FilamentSpatieRolesPermissions\Concerns\HasSuperAdmin;
 
 class User extends Authenticatable{
 
@@ -217,7 +217,7 @@ public function team(): BelongsTo
 
 
 ```php
-use Althinect\FilamentSpatieRolesPermissions\Middleware\SyncSpatiePermissionsWithFilamentTenants;
+use Friendlee\FilamentSpatieRolesPermissions\Middleware\SyncSpatiePermissionsWithFilamentTenants;
 
 $panel
     ...

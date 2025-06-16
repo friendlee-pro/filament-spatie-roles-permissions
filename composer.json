@@ -1,6 +1,6 @@
 {
     "name": "friendlee/filament-spatie-roles-permissions",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "",
     "keywords": [
         "friendlee",
@@ -35,13 +35,11 @@
     },
     "autoload": {
         "psr-4": {
-            "Althinect\\FilamentSpatieRolesPermissions\\": "src",
             "Friendlee\\FilamentSpatieRolesPermissions\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Althinect\\FilamentSpatieRolesPermissions\\Tests\\": "tests",
             "Friendlee\\FilamentSpatieRolesPermissions\\Tests\\": "tests"
         }
     },

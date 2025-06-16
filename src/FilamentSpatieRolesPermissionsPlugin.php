@@ -1,6 +1,6 @@
 <?php
 
-namespace Althinect\FilamentSpatieRolesPermissions;
+namespace Friendlee\FilamentSpatieRolesPermissions;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
