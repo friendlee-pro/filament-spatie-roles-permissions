@@ -1,6 +1,6 @@
 {
     "name": "friendlee/filament-spatie-roles-permissions",
-    "version": "1.1.7",
+    "version": "1.1.8",
     "description": "",
     "keywords": [
         "friendlee",
@@ -24,7 +24,7 @@
     ],
     "require": {
         "php": "^8.1|^8.2",
-        "filament/filament": "^3.0",
+        "filament/filament": ">=3.0",
         "illuminate/support": "^9|^10|^11|^12.0",
         "spatie/laravel-permission": "^5.4|^6.0"
     },
