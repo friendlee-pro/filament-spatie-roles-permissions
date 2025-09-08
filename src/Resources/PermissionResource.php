@@ -2,24 +2,24 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
-use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\CreatePermission;
-use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\EditPermission;
-use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ListPermissions;
-use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ViewPermission;
-use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\RelationManager\RoleRelationManager;
 use Filament\Actions;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
-use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\CreatePermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\EditPermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ListPermissions;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ViewPermission;
+use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\RelationManager\RoleRelationManager;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Spatie\Permission\Models\Permission;

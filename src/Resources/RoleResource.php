@@ -3,13 +3,13 @@
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
 use Filament\Actions;
-use Filament\Schemas\Components\Grid;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Schema;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\CreateRole;

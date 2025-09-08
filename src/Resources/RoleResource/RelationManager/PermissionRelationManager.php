@@ -4,8 +4,8 @@ namespace Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Relati
 
 use Filament\Actions;
 use Filament\Forms\Components\TextInput;
-use Filament\Schemas\Schema;
 use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
