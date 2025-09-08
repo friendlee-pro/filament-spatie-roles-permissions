@@ -2,11 +2,10 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager;
 
+use Filament\Actions;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions\AttachAction;
-use Filament\Tables\Actions\DetachAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -41,10 +40,10 @@ class UserRelationManager extends RelationManager
         return __('filament-spatie-roles-permissions::filament-spatie.section.users');
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make(config('filament-spatie-roles-permissions.user_name_column'))
                     ->label(__('filament-spatie-roles-permissions::filament-spatie.field.name')),
             ]);
@@ -63,14 +62,14 @@ class UserRelationManager extends RelationManager
             ->filters([
 
             ])->headerActions([
-                AttachAction::make()
+                Actions\AttachAction::make()
                     ->recordSelectSearchColumns(config('filament-spatie-roles-permissions.user_name_searchable_columns', ['name']))
                     ->recordTitle(function ($record) {
                         return $record->getAttributeValue(config('filament-spatie-roles-permissions.user_name_column', 'name'));
                     }),
-            ])->actions([
-                DetachAction::make(),
-            ])->bulkActions([
+            ])->recordActions([
+                Actions\DetachAction::make(),
+            ])->toolbarActions([
                 //
             ]);
     }

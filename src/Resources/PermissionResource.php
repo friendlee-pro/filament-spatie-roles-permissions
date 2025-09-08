@@ -7,17 +7,16 @@ use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\
 use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ListPermissions;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages\ViewPermission;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\RelationManager\RoleRelationManager;
+use Filament\Actions;
 use Filament\Facades\Filament;
-use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Actions\BulkAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -87,10 +86,10 @@ class PermissionResource extends Resource
         return $func();
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->schema([
                         Grid::make(2)->schema([
@@ -178,15 +177,15 @@ class PermissionResource extends Resource
                     ->label(__('filament-spatie-roles-permissions::filament-spatie.field.guard_name'))
                     ->multiple()
                     ->options(config('filament-spatie-roles-permissions.guard_names')),
-            ])->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\ViewAction::make(),
+            ])->recordActions([
+                Actions\EditAction::make(),
+                Actions\ViewAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                Actions\BulkActionGroup::make([
+                   Actions\DeleteBulkAction::make(),
                 ]),
-                BulkAction::make('Attach to roles')
+                Actions\BulkAction::make('Attach to roles')
                     ->label(__('filament-spatie-roles-permissions::filament-spatie.action.attach_to_roles'))
                     ->action(function (Collection $records, array $data): void {
                         abort_unless(self::checkPermissions(), 403);
@@ -208,7 +207,7 @@ class PermissionResource extends Resource
             ->emptyStateActions(
                 config('filament-spatie-roles-permissions.should_remove_empty_state_actions.permissions') ? [] :
                     [
-                        Tables\Actions\CreateAction::make()
+                        Actions\CreateAction::make()
                     ]
             );
     }
