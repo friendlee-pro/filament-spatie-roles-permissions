@@ -2,22 +2,22 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
+use Filament\Actions;
+use Filament\Facades\Filament;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\CreateRole;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\EditRole;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ListRoles;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ViewRole;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\PermissionRelationManager;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager\UserRelationManager;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\Grid;
-use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
-use Filament\Tables;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Table;
 use Illuminate\Validation\Rules\Unique;
 use Spatie\Permission\Models\Role;
 use Illuminate\Database\Eloquent\Builder;
@@ -84,10 +84,10 @@ class RoleResource extends Resource
         return config('filament-spatie-roles-permissions.clusters.roles', null);
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->schema([
                         Grid::make(2)
@@ -158,19 +158,19 @@ class RoleResource extends Resource
                     ->searchable(),
             ])
             ->filters([])
-            ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\ViewAction::make(),
+            ->recordActions([
+                Actions\EditAction::make(),
+                Actions\ViewAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                Actions\BulkActionGroup::make([
+                    Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->emptyStateActions(
                 config('filament-spatie-roles-permissions.should_remove_empty_state_actions.roles') ? [] :
                     [
-                        Tables\Actions\CreateAction::make()
+                        Actions\CreateAction::make()
                     ]
             );
     }
