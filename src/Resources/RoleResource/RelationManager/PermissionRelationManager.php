@@ -2,12 +2,10 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\RelationManager;
 
+use Filament\Actions;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Actions\AttachAction;
-use Filament\Tables\Actions\DetachAction;
-use Filament\Tables\Actions\DetachBulkAction;
+use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -40,10 +38,10 @@ class PermissionRelationManager extends RelationManager
         return __('filament-spatie-roles-permissions::filament-spatie.section.permissions');
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('name')
                     ->label(__('filament-spatie-roles-permissions::filament-spatie.field.name')),
                 TextInput::make('guard_name')
@@ -70,13 +68,13 @@ class PermissionRelationManager extends RelationManager
             ->filters([
 
             ])->headerActions([
-                AttachAction::make('Attach Permission')->preloadRecordSelect()->after(fn () => app()
+                Actions\AttachAction::make('Attach Permission')->preloadRecordSelect()->after(fn () => app()
                     ->make(PermissionRegistrar::class)
                     ->forgetCachedPermissions()),
-            ])->actions([
-                DetachAction::make()->after(fn () => app()->make(PermissionRegistrar::class)->forgetCachedPermissions()),
-            ])->bulkActions([
-                DetachBulkAction::make()->after(fn () => app()->make(PermissionRegistrar::class)->forgetCachedPermissions()),
+            ])->recordActions([
+                Actions\DetachAction::make()->after(fn () => app()->make(PermissionRegistrar::class)->forgetCachedPermissions()),
+            ])->toolbarActions([
+                Actions\DetachBulkAction::make()->after(fn () => app()->make(PermissionRegistrar::class)->forgetCachedPermissions()),
             ]);
     }
 }
