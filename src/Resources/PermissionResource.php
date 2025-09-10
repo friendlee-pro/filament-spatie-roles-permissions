@@ -72,7 +72,7 @@ class PermissionResource extends Resource
         return config('filament-spatie-roles-permissions.clusters.permissions', null);
     }
 
-    public static function abortIfHasNotPermissions()
+    public static function abortIfHasNotPermissions(): void
     {
         abort_unless(self::checkPermissions(), 403);
     }

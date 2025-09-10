@@ -2,11 +2,10 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource\Pages;
 
+use Filament\Actions;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\PermissionResource;
-use Filament\Actions\CreateAction;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Tables\Actions\BulkAction;
 use Illuminate\Database\Eloquent\Collection;
 
 class ListPermissions extends ListRecords
@@ -20,7 +19,7 @@ class ListPermissions extends ListRecords
         }
 
         return [
-            CreateAction::make(),
+            Actions\CreateAction::make(),
         ];
     }
 
@@ -29,14 +28,14 @@ class ListPermissions extends ListRecords
         $roleModel = config('permission.models.role');
 
         return [
-            BulkAction::make('Attach Role')
+            Actions\BulkAction::make('Attach Role')
                 ->action(function (Collection $records, array $data): void {
                     foreach ($records as $record) {
                         $record->roles()->sync($data['role']);
                         $record->save();
                     }
                 })
-                ->form([
+                ->schema([
                     Select::make('role')
                         ->label(__('filament-spatie-roles-permissions::filament-spatie.field.role'))
                         ->options($roleModel::query()->pluck('name', 'id'))
