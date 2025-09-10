@@ -194,7 +194,7 @@ class PermissionResource extends Resource
                             $records->each(fn(Permission $permission) => $role->givePermissionTo($permission));
                         });
                     })
-                    ->form([
+                    ->schema([
                         Select::make('roles')
                             ->multiple()
                             ->label(__('filament-spatie-roles-permissions::filament-spatie.field.role'))
