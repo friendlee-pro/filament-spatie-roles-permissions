@@ -52,7 +52,7 @@ class RoleResource extends Resource
 
     public static function checkPermissions(): bool
     {
-        $func = config('role_action_checker') ?? function() {
+        $func = config('filament-spatie-roles-permissions.role_action_checker') ?? function() {
             return auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
         };
 
