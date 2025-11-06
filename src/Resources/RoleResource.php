@@ -20,9 +20,11 @@ use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Validation\Rules\Unique;
-use Spatie\Permission\Models\Role;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Gate;
 
 class RoleResource extends Resource
 {
@@ -55,8 +57,12 @@ class RoleResource extends Resource
     {
         $result = false;
 
-        if (app()->bound(RolePermissionCheckerInterface::class)) {
-            $result = app(RolePermissionCheckerInterface::class)->check();
+        if (
+            Gate::getPolicyFor(Permission::class) &&
+            Gate::getPolicyFor(Role::class)
+        ) {
+            $result = auth()->user()->can('create', Permission::class) &&
+                auth()->user()->can('create', Role::class);
         } else {
             $result = auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
         }
