@@ -2,6 +2,7 @@
 
 namespace Friendlee\FilamentSpatieRolesPermissions\Resources;
 
+use Friendlee\FilamentSpatieRolesPermissions\Concerns\PermissionCheckers\RolePermissionCheckerInterface;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\CreateRole;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\EditRole;
 use Friendlee\FilamentSpatieRolesPermissions\Resources\RoleResource\Pages\ListRoles;
@@ -52,11 +53,15 @@ class RoleResource extends Resource
 
     public static function checkPermissions(): bool
     {
-        $func = config('filament-spatie-roles-permissions.role_action_checker') ?? function() {
-            return auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
-        };
+        $result = false;
 
-        return $func();
+        if (app()->bound(RolePermissionCheckerInterface::class)) {
+            $result = app(RolePermissionCheckerInterface::class)->check();
+        } else {
+            $result = auth()->user()->checkPermissionTo("update Permission") && auth()->user()->checkPermissionTo("update Role");
+        }
+
+        return $result;
     }
 
     public static function getLabel(): string
