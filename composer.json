@@ -1,6 +1,6 @@
 {
-    "name": "althinect/filament-spatie-roles-permissions",
-    "description": "",
+    "name": "friendlee/filament-spatie-roles-permissions",
+    "description": "Provides Filament 3 Resources for Roles and Permissions",
     "keywords": [
         "althinect",
         "filament-spatie-roles-permissions"
